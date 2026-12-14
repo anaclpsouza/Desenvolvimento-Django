@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block titulo_pagina %}Links para Funcionalidades da Aplicação{% endblock %}
+
+{% block conteudo %}
+  <ul class="list-group col-md-6">
+    <li class="list-group-item">
+      <a href="{% url 'calculos:realizar_operacao' %}">Realizar Operação Matemática</a>
+    </li>
+    <li class="list-group-item">
+      <a href="{% url 'calculos:lista_operacoes' %}">Consultar Operações Realizadas</a>
+    </li>
+    <li class="list-group-item">
+      <a href="{% url 'calculos:lista_exclusao' %}">Excluir Operações Realizadas</a>
+    </li>
+  </ul>
+{% endblock %}

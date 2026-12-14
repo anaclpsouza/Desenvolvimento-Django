@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block titulo_pagina %}Resultado da Operação{% endblock %}
+
+{% block conteudo %}
+  <div class="card col-md-6 mb-3">
+    <div class="card-body">
+      <p class="card-text"><strong>Número 1:</strong> {{ operacao.num1 }}</p>
+      <p class="card-text"><strong>Número 2:</strong> {{ operacao.num2 }}</p>
+      <p class="card-text"><strong>Operação:</strong> {{ operacao.get_operacao_display }}</p>
+      <p class="card-text fs-5"><strong>Resultado:</strong> {{ operacao.resultado }}</p>
+      <p class="card-text text-muted mb-0"><small>Realizada por: {{ operacao.usuario.username }}</small></p>
+    </div>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="{% url 'calculos:realizar_operacao' %}" class="btn btn-primary">Nova Operação</a>
+    <a href="{% url 'calculos:lista_operacoes' %}" class="btn btn-outline-secondary">Consultar Operações</a>
+  </div>
+{% endblock %}

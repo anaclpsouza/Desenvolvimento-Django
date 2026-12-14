@@ -1,0 +1,38 @@
+{% load bootstrap5 %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplicativo de Cálculos</title>
+    {% bootstrap_css %}
+</head>
+<body>
+  <div class="container py-4">
+    <header class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-4">
+      <div>
+        <h1 class="h3 mb-0">Aplicativo de Cálculos</h1>
+        {% if request.user.is_authenticated %}
+          <small class="text-muted">Bem-vindo, {{ user.first_name|default:user.username }}!</small>
+        {% endif %}
+      </div>
+      {% if request.user.is_authenticated %}
+        <div class="d-flex gap-2 align-items-center">
+          <a href="{% url 'calculos:principal' %}" class="btn btn-outline-primary btn-sm">Tela Principal</a>
+          <form action="{% url 'sistema:logout' %}" method="post" class="m-0">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-secondary btn-sm">Sair</button>
+          </form>
+        </div>
+      {% endif %}
+    </header>
+
+    <main>
+      <h2 class="h4 mb-3">{% block titulo_pagina %}{% endblock %}</h2>
+      {% block conteudo %}{% endblock %}
+    </main>
+  </div>
+
+  {% bootstrap_javascript %}
+</body>
+</html>

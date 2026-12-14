@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block titulo_pagina %}Exclusão de Operações Realizadas{% endblock %}
+
+{% block conteudo %}
+  {% if operacoes %}
+    <table class="table table-striped align-middle">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Número 1</th>
+          <th>Operação</th>
+          <th>Número 2</th>
+          <th>Resultado</th>
+          <th>Usuário</th>
+          <th>Ação</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for op in operacoes %}
+          <tr>
+            <td>{{ op.id }}</td>
+            <td>{{ op.num1 }}</td>
+            <td>{{ op.get_operacao_display }}</td>
+            <td>{{ op.num2 }}</td>
+            <td>{{ op.resultado }}</td>
+            <td>{{ op.usuario.username }}</td>
+            <td>
+              <form action="{% url 'calculos:excluir_operacao' op.id %}" method="post" class="m-0">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger btn-sm">Excluir</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="text-muted">Nenhuma operação registrada para exclusão.</p>
+  {% endif %}
+{% endblock %}
