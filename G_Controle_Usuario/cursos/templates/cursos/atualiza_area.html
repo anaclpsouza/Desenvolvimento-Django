@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block titulo_pagina %}Atualizar Área{% endblock %}
+
+{% block conteudo %}
+    <form method="post" action="{% url 'cursos:atualiza_area' area.id %}">
+        {% csrf_token %}
+        <div class="form-group">
+            <label>Nome:</label>
+            <input type="text" name="nome" class="form-control" value="{{ area.nome }}" required>
+        </div>
+        <div class="form-group">
+            <label>Descrição:</label>
+            <textarea name="descricao" class="form-control">{{ area.descricao }}</textarea>
+        </div>
+        <div class="form-group">
+            <input type="checkbox" name="ativa" value="True" {% if area.ativa %}checked{% endif %}>
+            <label>Ativa</label>
+        </div>
+        <a href="{% url 'cursos:lista_area' %}" class="btn btn-primary">Voltar</a>
+        <button type="submit" class="btn btn-success">Atualizar</button>
+    </form>
+{% endblock %} 

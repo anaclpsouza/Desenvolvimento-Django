@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block titulo_pagina %}Consulta de Área{% endblock %}
+
+{% block conteudo %}
+    <p><strong>Nome:</strong> {{ area.nome }}</p>
+    <p><strong>Descrição:</strong> {{ area.descricao|default:'-' }}</p>
+    <p><strong>Ativa:</strong> {% if area.ativa %}Sim{% else %}Não{% endif %}</p>
+    <a href="{% url 'cursos:lista_area' %}" class="btn btn-primary">Voltar</a>
+    <a href="{% url 'cursos:exclui_area' area.id %}" class="btn btn-danger">Excluir</a>
+    <a href="{% url 'cursos:atualiza_area' area.id %}" class="btn btn-success">Atualizar</a>
+{% endblock %} 

@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block titulo_pagina %}Consulta de Instrutor{% endblock %}
+
+{% block conteudo %}
+    <h4>Informações do Instrutor</h4>
+    <p><strong>Código</strong> {{ instrutor.codigo }}</p>
+    <p><strong>Nome</strong> {{ instrutor.nome }}</p>
+    <p><strong>Idade</strong> {{ instrutor.idade }}</p>
+    <p><strong>Email</strong> {{ instrutor.email }}</p>
+    <p><strong>Especialidade</strong> {{ instrutor.especialidade }}</p>
+    <p><strong>Currículo</strong> {{ instrutor.curriculo|default:'-' }}</p>
+    <p><strong>Ativo</strong> {% if instrutor.ativo %}Sim{% else %}Não{% endif %}</p>
+    <h4>Perfil do Instrutor</h4>
+    <p><strong>Biografia</strong> {{ perfil.biografia|default:'-' }}</p>
+    <p><strong>LinkedIn</strong> {{ perfil.linkedin|default:'-' }}</p>
+    <a href="{% url 'cursos:lista_instrutor' %}" class="btn btn-primary">Voltar</a>
+    <a href="{% url 'cursos:atualiza_instrutor' instrutor.id %}" class="btn btn-success">Atualizar</a>
+    <a href="{% url 'cursos:exclui_instrutor' instrutor.id %}" class="btn btn-danger">Excluir</a>
+{% endblock %} 

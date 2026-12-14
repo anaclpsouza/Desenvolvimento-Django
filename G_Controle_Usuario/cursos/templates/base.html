@@ -1,0 +1,38 @@
+{% load static %}
+
+{# Carrega a biblioteca de tags do Bootstrap #}
+{% load bootstrap5 %}
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>Aplicativo de Cursos</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {# Inclui o CSS e JS do Bootstrap #}
+    {% bootstrap_css %}
+    <link rel="stylesheet" href="{% static 'css/estilo.css' %}">
+</head>
+<body>
+  <div class="container">
+    <h1>Aplicativo de Cursos</h1>
+    <main>
+      {% if request.user.is_authenticated %}
+        <p>Bem-vindo, {{ user.first_name|default:user.username }}!</p>
+        <form action="{% url 'sistema:logout' %}" method="post" class="mb-3">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-secondary">Sair</button>
+        </form>
+      {% endif %}
+
+      <h3>{% block titulo_pagina %}{% endblock %}</h3>
+
+      {% block conteudo %}
+        <!-- Conteúdo específico de cada página -->
+      {% endblock %}
+    </main>
+  </div>
+
+  {% bootstrap_javascript %}
+</body>
+</html>

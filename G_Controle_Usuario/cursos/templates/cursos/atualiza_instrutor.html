@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block titulo_pagina %}Atualizar Instrutor{% endblock %}
+
+{% block conteudo %}
+    <form method="post" action="{%url 'cursos:atualiza_instrutor' instrutor.id %}">
+        {% csrf_token %}
+        <fieldset>
+            <legend>Informações do Instrutor</legend>
+            <div class="form-group">
+                <label>Código:</label>
+                <input type="text" name="codigo" class="form-control" value="{{ instrutor.codigo }}" required readonly>
+            </div>
+            <div class="form-group">
+                <label>Nome:</label>
+                <input type="text" name="nome" class="form-control" value="{{ instrutor.nome }}" required>
+            </div>
+            <div class="form-group">
+                <label>Idade:</label>
+                <input type="number" name="idade" class="form-control" value="{{ instrutor.idade }}" required>
+            </div>
+            <div class="form-group">
+                <label>Email:</label>
+                <input type="email" name="email" class="form-control" value="{{ instrutor.email }}" required>
+            </div>
+            <div class="form-group">
+                <label>Especialidade:</label>
+                <input type="text" name="especialidade" class="form-control" value="{{ instrutor.especialidade }}" required>
+            </div>
+            <div class="form-group">
+                <label>Currículo:</label>
+                <textarea name="curriculo" class="form-control">{{ instrutor.curriculo }}</textarea>
+            </div>
+            <div class="form-group">
+                <input type="checkbox" name="ativo" value="True" {% if instrutor.ativo %}checked{% endif %}>
+                <label>Ativo</label>
+            </div>
+        </fieldset>
+        <fieldset>
+            <legend>Perfil</legend>
+            <div class="form-group">
+                <label>Biografia:</label>
+                <textarea name="biografia" class="form-control" required>{{ perfil.biografia }}</textarea>
+            </div>
+            <div class="form-group">
+                <label>LinkedIn:</label>
+                <input type="text" name="linkedin" class="form-control" value="{{ perfil.linkedin }}">
+            </div>
+        </fieldset>
+        <a href="{% url 'cursos:lista_instrutor' %}" class="btn btn-primary">Voltar</a>
+        <button type="submit" class="btn btn-success">Atualizar</button>
+    </form>
+{% endblock %} 

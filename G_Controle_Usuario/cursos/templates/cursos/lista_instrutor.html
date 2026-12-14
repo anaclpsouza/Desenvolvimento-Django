@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block titulo_pagina %}Lista de Instrutores{% endblock %}
+
+{% block conteudo %}
+    <form action="{% url 'cursos:lista_instrutor' %}" method="get">
+        <select name="ordenacao" id="ordenacao"  onchange="this.form.submit()">
+            <option value="" selected disabled>Selecione a Ordenação</option>
+            <option value="nome">Nome</option>
+            <option value="idade">Idade</option>
+            <option value="especialidade">Especialidade</option>
+            <hr>
+            <option value="">Sem Ordenação</option>
+        </select>
+    </form>
+    <table class="table table-striped">
+        <thead class="thead-dark">
+            <tr>
+                <th>Código</th>
+                <th>Nome</th>
+                <th>Idade</th>
+                <th>Email</th>
+                <th>Especialidade</th>
+                <th>Currículo</th>
+                <th>Ativo</th>
+                <th>Biografia</th>
+                <th>LinkedIn</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for instrutor in instrutores %}
+            <tr>
+                <td>{{ instrutor.codigo }}</td>
+                <td><a href="{% url 'cursos:consulta_instrutor' instrutor.id %}">{{ instrutor.nome }}</a></td>
+                <td>{{ instrutor.idade }}</td>
+                <td>{{ instrutor.email }}</td>
+                <td>{{ instrutor.especialidade }}</td>
+                <td>{{ instrutor.curriculo|default:'-' }}</td>
+                <td>{% if instrutor.ativo %}Sim{% else %}Não{% endif %}</td>
+                <td>{{ instrutor.perfilinstrutor.biografia|default:'-' }}</td>
+                <td>{{ instrutor.perfilinstrutor.linkedin|default:'-' }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="9" class="text-center">Nenhum instrutor cadastrado.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="{% url 'cursos:principal' %}" class="btn btn-primary">Voltar</a>
+{% endblock %} 

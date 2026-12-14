@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block titulo_pagina %}Link para Funcionalidades da Aplicação{% endblock %}
+
+{% block conteudo %}
+    <nav>
+        <ul>
+            <li><a href="{% url 'cursos:cria_instrutor' %}">Cria Instrutor</a></li>
+            <li><a href="{% url 'cursos:lista_instrutor' %}">Listar Instrutores</a></li>
+            <li><a href="{% url 'cursos:lista_instrutor_60' %}">Listar Instrutores Maiores de 60</a></li>
+            <li><a href="{% url 'cursos:cria_area' %}">Criar Área</a></li>
+            <li><a href="{% url 'cursos:lista_area' %}">Listar Áreas</a></li>
+            <li><a href="{% url 'cursos:pesquisa_area' %}">Pesquisar Área</a></li>
+        </ul>
+    </nav>
+{% endblock %}

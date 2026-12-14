@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block titulo_pagina %}Pesquisar Área{% endblock %}
+
+{% block conteudo %}
+    <form method="get" action="{% url 'cursos:pesquisa_area' %}">
+        <div class="form-group">
+            <label for="nome">Nome da Área:</label>
+            <input type="text" name="nome" id="nome" class="form-control" value="{{ termo }}" required>
+        </div>
+        <a href="{% url 'cursos:principal' %}" class="btn btn-primary">Voltar</a>
+        <button type="submit" class="btn btn-success">Pesquisar</button>
+        
+    </form>
+
+    {% if resultado %}
+        <h4>Resultados:</h4>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Descrição</th>
+                    <th>Ativa</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for area in resultado %}
+                <tr>
+                    <td><a href="{% url 'cursos:consulta_area' area.id %}">{{ area.nome }}</a></td>
+                    <td>{{ area.descricao|default:'-' }}</td>
+                    <td>{% if area.ativa %}Sim{% else %}Não{% endif %}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% elif termo %}
+        <p>Nenhuma área encontrada para o termo informado.</p>
+    {% endif %}
+{% endblock %} 
