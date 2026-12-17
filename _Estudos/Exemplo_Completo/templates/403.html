@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Acesso Não Permitido (403){% endblock %}
+{% block cabecalho %}Aviso sobre Permissão{% endblock %}
+
+{% block conteudo %}
+  <div class="alert alert-danger" role="alert">
+    <p class="mb-1">O seu usuário não possui permissão para acessar esta página.</p>
+    <p class="mb-0">Em caso de dúvida, procure o Administrador do sistema.</p>
+  </div>
+  <a href="{% url 'eventos:principal' %}" class="btn btn-primary">Voltar para a Tela Principal</a>
+{% endblock %}

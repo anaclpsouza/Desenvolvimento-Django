@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block titulo_pagina %}Registrar Nova Inscrição{% endblock %}
+
+{% block conteudo %}
+<div class="card mb-3">
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="oficina" class="form-label">Oficina:</label>
+                <select id="oficina" name="oficina" class="form-select" required>
+                    {% for oficina in oficinas %}
+                        <option value="{{ oficina.id }}">{{ oficina.titulo }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="participante" class="form-label">Participante:</label>
+                <select id="participante" name="participante" class="form-select" required>
+                    {% for participante in participantes %}
+                        <option value="{{ participante.id }}">{{ participante.usuario.first_name|default:participante.usuario.username }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button type="submit" class="btn btn-success">Salvar</button>
+            <a href="{% url 'oficinas:home' %}" class="btn btn-secondary">Voltar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

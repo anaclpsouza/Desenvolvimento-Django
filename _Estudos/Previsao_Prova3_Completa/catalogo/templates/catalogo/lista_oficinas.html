@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Lista de Oficinas{% endblock %}
+{% block cabecalho %}Lista de Oficinas{% endblock %}
+
+{% block conteudo %}
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <form method="get" action="{% url 'catalogo:oficinas_pesquisa' %}" class="input-group">
+            <input type="text" name="termo" value="{{ termo|default:'' }}" class="form-control" placeholder="Pesquisar por título...">
+            <button type="submit" class="btn btn-primary">Pesquisar</button>
+        </form>
+    </div>
+    <div class="col-md-6">
+        <form method="get" action="{% url 'catalogo:oficinas_filtro' %}" class="row g-2">
+            <div class="col">
+                <select name="categoria" class="form-select">
+                    <option value="">Todas categorias</option>
+                    {% for cat in categorias %}
+                        <option value="{{ cat.id }}" {% if categoria_selecionada == cat.id|stringformat:'s' %}selected{% endif %}>{{ cat.nome }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col">
+                <select name="publicada" class="form-select">
+                    <option value="">Todas</option>
+                    <option value="sim" {% if publicada_selecionada == 'sim' %}selected{% endif %}>Publicadas</option>
+                    <option value="nao" {% if publicada_selecionada == 'nao' %}selected{% endif %}>Não publicadas</option>
+                </select>
+            </div>
+            <div class="col-auto">
+                <button type="submit" class="btn btn-outline-primary">Filtrar</button>
+                <a href="{% url 'catalogo:oficinas' %}" class="btn btn-outline-secondary">Limpar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<table class="table table-striped table-bordered">
+    <thead class="table-light">
+        <tr>
+            <th>Título</th>
+            <th>Categoria</th>
+            <th>Início</th>
+            <th>Vagas</th>
+            <th>Publicada</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for oficina in oficinas %}
+            <tr>
+                <td>{{ oficina.titulo }}</td>
+                <td>{{ oficina.categoria.nome }}</td>
+                <td>{{ oficina.data_inicio|date:"d/m/Y" }}</td>
+                <td>{{ oficina.limite_vagas }}</td>
+                <td>{% if oficina.publicada %}Sim{% else %}Não{% endif %}</td>
+                <td>
+                    <a href="{% url 'catalogo:consulta_oficina' oficina.id %}" class="btn btn-sm btn-primary">Detalhes</a>
+                </td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="6" class="text-center">Nenhuma oficina encontrada.</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<a href="{% url 'catalogo:oficina_cria' %}" class="btn btn-success">Nova Oficina</a>
+{% endblock %}

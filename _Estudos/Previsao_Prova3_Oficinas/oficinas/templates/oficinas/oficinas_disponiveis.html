@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block titulo_pagina %}Oficinas Disponíveis{% endblock %}
+
+{% block conteudo %}
+<h4 class="mb-3">Oficinas Disponíveis para Inscrição</h4>
+
+<table class="table table-striped table-bordered mb-4">
+    <thead class="table-light">
+        <tr>
+            <th>Título</th>
+            <th>Ano / Edição</th>
+            <th>Instrutores</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for oficina in oficinas %}
+            <tr>
+                <td>{{ oficina.titulo }}</td>
+                <td>{{ oficina.ano_edicao }}</td>
+                <td>
+                    {% for inst in oficina.instrutores.all %}
+                        {{ inst.nome }}{% if not forloop.last %}, {% endif %}
+                    {% empty %}
+                        —
+                    {% endfor %}
+                </td>
+                <td><span class="badge bg-success">Disponível</span></td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="4" class="text-center">Nenhuma oficina disponível no momento.</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<a href="{% url 'oficinas:home' %}" class="btn btn-secondary btn-sm">Voltar para a Página Inicial</a>
+{% endblock %}

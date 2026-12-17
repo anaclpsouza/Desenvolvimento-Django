@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block titulo_pagina %}Plataforma de Oficinas e Eventos{% endblock %}
+
+{% block conteudo %}
+<div class="card">
+    <div class="card-body">
+        <h3 class="card-title">Bem-vindo à Plataforma de Oficinas e Eventos!</h3>
+        <p class="card-text">Aqui você pode encontrar oficinas e eventos disponíveis para inscrição.</p>
+        <p class="card-text">Para acessar a lista de oficinas, clique no botão abaixo:</p>
+        <a href="{% url 'oficinas:oficinas_disponiveis' %}" class="btn btn-primary">Lista de Oficinas</a>
+    </div>
+</div>
+{% endblock %}

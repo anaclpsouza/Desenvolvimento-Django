@@ -1,0 +1,6 @@
+PROGRAMAÇÃO OFICIAL - EVENTOS ACADÊMICOS
+==========================================
+- Abertura e Palestra Magna
+- Minicursos de Desenvolvimento Web com Django
+- Mesa Redonda: Arquitetura MVT, ORM, Admin e Controle de Acesso
+- Encerramento e Certificação

@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block titulo_pagina %}Aviso sobre Permissão{% endblock %}
+
+{% block conteudo %}
+<div class="alert alert-danger">
+    <p class="mb-1"><strong>O seu usuário não possui permissão para acessar esta página.</strong></p>
+    <p class="mb-0">Em caso de dúvida, procure o Administrador do sistema.</p>
+</div>
+<a href="{% url 'biblioteca:home' %}" class="btn btn-secondary btn-sm">Voltar para a Página Inicial</a>
+{% endblock %}

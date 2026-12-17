@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block titulo_pagina %}Registrar Novo Empréstimo{% endblock %}
+
+{% block conteudo %}
+<div class="card mb-3">
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="livro" class="form-label">Livro:</label>
+                <select name="livro" id="livro" class="form-select" required>
+                    {% for livro in livros %}
+                        <option value="{{ livro.id }}">{{ livro.titulo }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="leitor" class="form-label">Leitor:</label>
+                <select name="leitor" id="leitor" class="form-select" required>
+                    {% for leitor in leitores %}
+                        <option value="{{ leitor.id }}">{{ leitor.usuario.first_name|default:leitor.usuario.username }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-success">Salvar</button>
+            <a href="{% url 'biblioteca:home' %}" class="btn btn-secondary">Voltar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
