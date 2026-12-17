@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block titulo_aba %}Inscrição em evento{% endblock %}
+{% block titulo_pagina %}Inscrição em evento{% endblock %}
+
+{% block conteudo %}
+    <!-- Complete o formulário de inscrição conforme a avaliação. -->
+<div class="card mb-3">
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="evento" class="form-label">Evento:</label>
+                <select id="evento" name="evento" class="form-select" required>
+                    {% for evento in eventos %}
+                        <option value="{{ evento.id }}">{{ evento }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            {% if user.is_authenticated %}
+              <input type="hidden" id="participante" name="participante" value="{{user.id}}">   
+            {% endif %}
+
+            <button type="submit" class="btn btn-success">Salvar</button>
+            <a href="{% url 'eventos:home' %}" class="btn btn-secondary">Voltar</a>
+        </form>
+    </div>
+</div>
+    <p><a href="{% url 'eventos:home' %}">Voltar para a página inicial</a></p>
+{% endblock %}

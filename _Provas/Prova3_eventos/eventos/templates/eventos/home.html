@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block titulo_aba %}Página inicial | Eventos Acadêmicos{% endblock %}
+{% block titulo_pagina %}Eventos Acadêmicos{% endblock %}
+
+{% block conteudo %}
+    <div class="card">
+        <div class="card-body">
+            <h2 class="card-title">Bem-vindo ao sistema de eventos acadêmicos</h2>
+            <p class="card-text">Consulte os eventos e participe das atividades acadêmicas.</p>
+            <a class="btn btn-primary" href="{% url 'eventos:eventos_abertos' %}">
+                Ver eventos com inscrições abertas
+            </a>
+        </div>
+    </div>
+{% endblock %}
