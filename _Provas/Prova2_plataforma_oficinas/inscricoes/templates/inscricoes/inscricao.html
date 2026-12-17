@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Inscrições{% endblock %}
+{% block cabecalho %}Inscrições em Oficinas{% endblock %}
+
+{% block conteudo %}
+<div class="card mb-4">
+    <div class="card-body">
+        <h5 class="card-title mb-3">Nova Inscrição</h5>
+        <form method="POST" class="row g-3">
+            {% csrf_token %}
+            <div class="col-md-5">
+                <label for="participante" class="form-label">Participante:</label>
+                <select id="participante" name="participante" class="form-select" required>
+                    {% for p in participantes %}
+                        <option value="{{ p.id }}">{{ p.nome }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-5">
+                <label for="oficina" class="form-label">Oficina:</label>
+                <select id="oficina" name="oficina" class="form-select" required>
+                    {% for of in oficinas %}
+                        <option value="{{ of.id }}">{{ of.titulo }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2 d-flex align-items-end">
+                <button type="submit" class="btn btn-success w-100">Inscrever</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<h5 class="mb-3">Inscrições Registradas</h5>
+<table class="table table-striped table-bordered">
+    <thead class="table-light">
+        <tr>
+            <th>Participante</th>
+            <th>Oficina</th>
+            <th>Data</th>
+            <th>Ativa</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in inscricoes %}
+            <tr>
+                <td>{{ item.participante.nome }}</td>
+                <td>{{ item.oficina.titulo }}</td>
+                <td>{{ item.data_inscricao|date:"d/m/Y" }}</td>
+                <td>{% if item.ativa %}Sim{% else %}Não{% endif %}</td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="4" class="text-center">Nenhuma inscrição registrada.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

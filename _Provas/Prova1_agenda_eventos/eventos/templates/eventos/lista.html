@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block titulo %}Lista de Eventos{% endblock %}
+{% block cabecalho %}Lista de Eventos{% endblock %}
+
+{% block conteudo %}
+<form method="get" class="row g-2 mb-4">
+    <div class="col-auto">
+        <select name="tipo" class="form-select">
+            <option value="">Todos os tipos</option>
+            <option value="Palestra" {% if tipo_selecionado == 'Palestra' %}selected{% endif %}>Palestra</option>
+            <option value="Minicurso" {% if tipo_selecionado == 'Minicurso' %}selected{% endif %}>Minicurso</option>
+            <option value="Workshop" {% if tipo_selecionado == 'Workshop' %}selected{% endif %}>Workshop</option>
+        </select>
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Filtrar</button>
+        <a href="{% url 'eventos:lista' %}" class="btn btn-outline-secondary">Limpar</a>
+    </div>
+</form>
+
+<div class="row">
+    {% for evento in eventos %}
+        <div class="col-md-4 mb-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h4 class="card-title">{{ evento.titulo|title }}</h4>
+                    <p class="text-muted mb-1">{{ evento.tipo }} — {{ evento.palestrante|default:"A definir" }}</p>
+                    <p class="card-text">{{ evento.descricao|truncatechars:80 }}</p>
+                </div>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item">Data: {{ evento.data }}</li>
+                    <li class="list-group-item">
+                        Inscrição:
+                        {% if evento.valor_inscricao == 0 %}
+                            Gratuito
+                        {% else %}
+                            R$ {{ evento.valor_inscricao|floatformat:"2g" }}
+                        {% endif %}
+                    </li>
+                </ul>
+                <div class="card-footer">
+                    <a href="{% url 'eventos:detalhe' evento.id %}" class="btn btn-primary btn-sm">Ver detalhes</a>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info">Nenhum evento encontrado.</div>
+        </div>
+    {% endfor %}
+</div>
+{% endblock conteudo %}

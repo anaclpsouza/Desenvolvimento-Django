@@ -1,0 +1,33 @@
+{% load bootstrap5 %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% bootstrap_css %}
+    <title>{% block titulo %}Agenda de Eventos{% endblock %}</title>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'eventos:lista' %}">Agenda de Eventos</a>
+            <div class="navbar-nav">
+                <a class="nav-link" href="{% url 'eventos:lista' %}">Eventos</a>
+                <a class="nav-link" href="{% url 'participantes:perfil' 1 %}">Perfil Participante</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mb-5">
+        <h1 class="mb-4">{% block cabecalho %}{% endblock %}</h1>
+        {% block conteudo %}{% endblock %}
+    </main>
+
+    <footer class="container text-center text-muted mb-4">
+        <hr>
+        Semana Acadêmica de Sistemas de Informação &copy; {% now "Y" %}
+    </footer>
+
+    {% bootstrap_javascript %}
+</body>
+</html>

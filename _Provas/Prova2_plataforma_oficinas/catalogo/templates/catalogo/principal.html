@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Início - Plataforma de Oficinas{% endblock %}
+{% block cabecalho %}Oficinas em Destaque{% endblock %}
+
+{% block conteudo %}
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Oficinas</h5>
+                <p class="card-text fs-5">{{ total_oficinas }} oficina{{ total_oficinas|pluralize }}</p>
+                <a href="{% url 'catalogo:oficinas' %}" class="btn btn-sm btn-primary">Ver Oficinas</a>
+                <a href="{% url 'catalogo:oficina_cria' %}" class="btn btn-sm btn-success">Nova</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Categorias</h5>
+                <p class="card-text fs-5">{{ total_categorias }} categoria{{ total_categorias|pluralize }}</p>
+                <a href="{% url 'catalogo:categorias' %}" class="btn btn-sm btn-primary">Ver Categorias</a>
+                <a href="{% url 'catalogo:categoria_cria' %}" class="btn btn-sm btn-success">Nova</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h3 class="mb-3">Últimas Oficinas Publicadas</h3>
+<ul class="list-group">
+    {% for oficina in oficinas %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            <div>
+                <a href="{% url 'catalogo:consulta_oficina' oficina.id %}" class="fw-bold text-decoration-none">
+                    {{ oficina.titulo|title }}
+                </a>
+                <small class="text-muted d-block">
+                    {{ oficina.categoria.nome }} | Início: {{ oficina.data_inicio|date:"d/m/Y" }} | {{ oficina.descricao|default:"Sem descrição"|truncatewords:10 }}
+                </small>
+            </div>
+            <span class="badge bg-primary rounded-pill">
+                {{ oficina.limite_vagas }} vaga{{ oficina.limite_vagas|pluralize }}
+            </span>
+        </li>
+    {% empty %}
+        <li class="list-group-item">Nenhuma oficina cadastrada.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

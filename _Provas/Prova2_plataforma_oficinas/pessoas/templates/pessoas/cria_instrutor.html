@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Novo Instrutor{% endblock %}
+{% block cabecalho %}Cadastro de Instrutor{% endblock %}
+
+{% block conteudo %}
+<form method="POST">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label for="nome" class="form-label">Nome:</label>
+        <input type="text" id="nome" name="nome" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label for="email" class="form-label">E-mail:</label>
+        <input type="email" id="email" name="email" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label for="mini_biografia" class="form-label">Mini Biografia:</label>
+        <textarea id="mini_biografia" name="mini_biografia" class="form-control" rows="3"></textarea>
+    </div>
+    <div class="mb-3">
+        <label for="oficinas" class="form-label">Oficinas:</label>
+        <select id="oficinas" name="oficinas" class="form-select" multiple>
+            {% for of in oficinas %}
+                <option value="{{ of.id }}">{{ of.titulo }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3 form-check">
+        <input type="checkbox" id="ativo" name="ativo" class="form-check-input" checked>
+        <label for="ativo" class="form-check-label">Ativo</label>
+    </div>
+
+    <button type="submit" class="btn btn-success">Cadastrar</button>
+    <a href="{% url 'pessoas:pessoas' %}" class="btn btn-secondary">Voltar</a>
+</form>
+{% endblock %}

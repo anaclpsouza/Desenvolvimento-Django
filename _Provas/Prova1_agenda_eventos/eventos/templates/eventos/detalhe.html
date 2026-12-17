@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block titulo %}Detalhes do Evento{% endblock %}
+{% block cabecalho %}Detalhes do Evento{% endblock %}
+
+{% block conteudo %}
+{% if evento %}
+    <div class="card mb-3">
+        <div class="card-body">
+            <h4 class="card-title">{{ evento.titulo|title }}</h4>
+            <p class="mb-1"><strong>Tipo:</strong> {{ evento.tipo }}</p>
+            <p class="mb-1"><strong>Palestrante:</strong> {{ evento.palestrante|default:"Não informado" }}</p>
+            <p class="card-text">{{ evento.descricao }}</p>
+        </div>
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item"><strong>Data:</strong> {{ evento.data }}</li>
+            <li class="list-group-item">
+                <strong>Inscrição:</strong>
+                {% if evento.valor_inscricao == 0 %}
+                    Gratuito
+                {% else %}
+                    R$ {{ evento.valor_inscricao|floatformat:"2g" }}
+                {% endif %}
+            </li>
+            <li class="list-group-item">
+                <strong>Vagas:</strong>
+                {% if evento.vagas > 10 %}
+                    Inscrições abertas ({{ evento.vagas }} vagas)
+                {% elif evento.vagas > 0 %}
+                    Últimas vagas ({{ evento.vagas }} vaga{{ evento.vagas|pluralize }})
+                {% else %}
+                    Inscrições encerradas
+                {% endif %}
+            </li>
+        </ul>
+        <div class="card-footer">
+            <a href="{% url 'eventos:json' evento.id %}" class="btn btn-primary btn-sm">Ver JSON</a>
+            {% if evento.material_pdf %}
+                <a href="{% url 'eventos:download' evento.id %}" class="btn btn-success btn-sm">Baixar Material (PDF)</a>
+            {% endif %}
+        </div>
+    </div>
+{% else %}
+    <div class="alert alert-warning">Evento não encontrado.</div>
+{% endif %}
+
+<a href="{% url 'eventos:lista' %}" class="btn btn-secondary btn-sm">Voltar para a lista de eventos</a>
+{% endblock conteudo %}

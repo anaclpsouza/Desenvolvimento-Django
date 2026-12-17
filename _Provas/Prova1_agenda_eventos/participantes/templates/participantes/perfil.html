@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block titulo %}Perfil do Participante{% endblock %}
+{% block cabecalho %}Perfil do Participante{% endblock %}
+
+{% block conteudo %}
+{% if participante %}
+    <div class="card mb-3">
+        <div class="card-body">
+            <h4 class="card-title">{{ participante.nome|title }}</h4>
+            <p class="mb-1"><strong>E-mail:</strong> {{ participante.email|lower }}</p>
+            <p class="mb-1"><strong>Curso:</strong> {{ participante.curso|upper }}</p>
+            <p class="card-text"><strong>Período:</strong> {{ participante.periodo|default:"Não informado" }}</p>
+        </div>
+    </div>
+{% else %}
+    <div class="alert alert-warning">Participante não encontrado.</div>
+{% endif %}
+
+<a href="{% url 'eventos:lista' %}" class="btn btn-secondary btn-sm">Voltar para a lista de eventos</a>
+{% endblock conteudo %}

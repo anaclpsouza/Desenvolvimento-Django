@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block titulo %}{{ oficina.titulo }}{% endblock %}
+{% block cabecalho %}{{ oficina.titulo }}{% endblock %}
+
+{% block conteudo %}
+<div class="card mb-3">
+    <div class="card-body">
+        <p><strong>Categoria:</strong> {{ oficina.categoria.nome }}</p>
+        <p><strong>Descrição:</strong> {{ oficina.descricao|default:"Não informada" }}</p>
+        <p><strong>Período:</strong> {{ oficina.data_inicio|date:"d/m/Y" }}{% if oficina.data_fim %} até {{ oficina.data_fim|date:"d/m/Y" }}{% endif %}</p>
+        <p><strong>Local:</strong> {{ oficina.local|default:"Não informado" }}</p>
+        <p><strong>Limite de Vagas:</strong> {{ oficina.limite_vagas }}</p>
+        <p><strong>Publicada:</strong> {% if oficina.publicada %}Sim{% else %}Não{% endif %}</p>
+        <p><strong>Instrutores:</strong>
+            {% for instrutor in instrutores %}
+                {{ instrutor.nome }}{% if not forloop.last %}, {% endif %}
+            {% empty %}
+                Nenhum instrutor vinculado.
+            {% endfor %}
+        </p>
+    </div>
+</div>
+
+<a href="{% url 'catalogo:oficinas' %}" class="btn btn-secondary">Voltar para Oficinas</a>
+{% endblock %}
