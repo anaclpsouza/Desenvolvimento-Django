@@ -22,7 +22,7 @@ Repositório com os projetos de aula, exercícios, estudos e provas da disciplin
 
 ### Estudos e Projetos Integradores (`_Estudos/`)
 - `Exemplo_Completo/` — Aplicação completa integrando todos os conteúdos dos slides (1 a 7): Rotas, Views (`service.py`, `FileResponse`, `JsonResponse`), Templates com herança e Bootstrap 5, Models (1:1, 1:N, N:N + CRUD), Django Admin personalizado e Controle de Usuário (`sistema`, grupos, permissões e `403.html`).
-- `Exemplo_Biblioteca/` — Exercício da Biblioteca ABC (referência da Prova 3 do período anterior, com `avaliacao_descricao.pdf` e `comandos.md`).
+- `Exemplo_Biblioteca/` — Exercício da Biblioteca ABC (referência da Prova 3 do período anterior, com `avaliacao_descricao.pdf`).
 - `Previsao_Prova3_Oficinas/` — Estudo de previsão da Prova 3 no tema de oficinas (app `oficinas`, Django Admin personalizado e Controle de Usuários).
 - `Previsao_Prova3_Completa/` — Estudo completo multi-app (`catalogo`, `pessoas`, `inscricoes` e `sistema`) integrando a Prova 2 com Admin e Controle de Usuários.
 - `PASSO_A_PASSO_PROVA3.md` — Passo a passo detalhado de construção de uma aplicação Django completa do zero.
